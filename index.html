@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a24">
+  <meta name="description" content="Portfolio professionnel de Rokhaya, étudiante en BTS SIO option SISR, à la recherche d'un stage en informatique.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Rokhaya — Portfolio professionnel</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #edf2f5;
+      --muted: #aab6c1;
+      --night: #111a24;
+      --panel: #192532;
+      --line: #2b3a47;
+      --accent: #e6a878;
+      --accent-soft: #f2c9a8;
+      --mint: #a8d7c3;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 82% 5%, rgba(86, 125, 139, .16), transparent 34rem),
+        var(--night);
+      color: var(--ink);
+      font: 16px/1.7 "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--mint);
+      outline-offset: 4px;
+    }
+    .wrap { width: min(var(--max), calc(100% - 3rem)); margin-inline: auto; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      border-bottom: 1px solid rgba(170, 182, 193, .15);
+      background: rgba(17, 26, 36, .88);
+      backdrop-filter: blur(16px);
+    }
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .brand {
+      color: var(--accent-soft);
+      font-size: .85rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; }
+    .nav-links a {
+      color: var(--muted);
+      font-size: .88rem;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover { color: var(--accent-soft); }
+    .hero {
+      min-height: 650px;
+      display: grid;
+      align-items: center;
+      padding-block: 6rem 7rem;
+      position: relative;
+    }
+    .hero::after {
+      content: "SISR";
+      position: absolute;
+      right: -2rem;
+      bottom: 1rem;
+      color: rgba(230, 168, 120, .045);
+      font-size: clamp(8rem, 24vw, 21rem);
+      font-weight: 900;
+      letter-spacing: -.09em;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .hero-content { max-width: 820px; position: relative; z-index: 1; }
+    .eyebrow {
+      color: var(--mint);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: .6rem 0 .1rem;
+      color: var(--accent-soft);
+      font-size: clamp(4rem, 11vw, 8rem);
+      letter-spacing: -.075em;
+      line-height: .98;
+    }
+    .hero h2 {
+      max-width: 760px;
+      margin: 1.2rem 0 0;
+      font-size: clamp(1.25rem, 3vw, 2rem);
+      font-weight: 500;
+      line-height: 1.35;
+    }
+    .hero h2 span { color: var(--muted); }
+    .hero-copy { max-width: 620px; margin: 1.5rem 0 0; color: var(--muted); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      padding: .65rem 1.15rem;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: var(--ink);
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .button.primary { border-color: var(--accent); background: var(--accent); color: #1d2226; }
+    .button.primary:hover { background: var(--accent-soft); }
+    main { padding-bottom: 5rem; }
+    section { padding-block: 4.5rem; border-top: 1px solid var(--line); }
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      margin: 0 0 2rem;
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      letter-spacing: -.04em;
+      line-height: 1.15;
+    }
+    .section-heading .number {
+      color: var(--accent);
+      font-size: .9rem;
+      letter-spacing: .08em;
+    }
+    .lead { max-width: 780px; color: #d3dbe1; font-size: 1.12rem; }
+    .muted { color: var(--muted); }
+    .formation {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem 2rem;
+      align-items: start;
+      padding: 1.6rem;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      background: linear-gradient(110deg, rgba(230, 168, 120, .08), rgba(25, 37, 50, .72));
+    }
+    .formation h3 { margin: 0 0 .25rem; font-size: 1.25rem; }
+    .formation p { margin: 0; color: var(--muted); }
+    .tag {
+      display: inline-block;
+      padding: .25rem .7rem;
+      border: 1px solid rgba(168, 215, 195, .35);
+      border-radius: 999px;
+      color: var(--mint);
+      font-size: .78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    .card {
+      padding: 1.35rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(25, 37, 50, .72);
+    }
+    .card h3 { margin: 0 0 .55rem; color: var(--accent-soft); font-size: 1.05rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .96rem; }
+    .note { margin: 1.2rem 0 0; color: var(--muted); font-size: .9rem; }
+    .projects { display: grid; gap: 1rem; }
+    .project {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 1rem;
+      padding: 1.4rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(25, 37, 50, .72);
+    }
+    .project-link {
+      color: inherit;
+      text-decoration: none;
+      transition: border-color .2s ease, transform .2s ease, background .2s ease;
+    }
+    .project-link:hover {
+      transform: translateY(-2px);
+      border-color: rgba(230, 168, 120, .65);
+      background: rgba(33, 47, 61, .9);
+    }
+    .project-link h3 { color: var(--ink); }
+    .project-cta {
+      display: inline-block;
+      margin-top: .75rem;
+      color: var(--accent-soft);
+      font-size: .9rem;
+      font-weight: 700;
+    }
+    .evidence {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(25, 37, 50, .48);
+      scroll-margin-top: 6rem;
+    }
+    .evidence h3 { margin: 0 0 .4rem; font-size: 1.35rem; }
+    .evidence p, .evidence ul { color: var(--muted); }
+    .evidence-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1rem 1.4rem; }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .8rem;
+    }
+    .gallery figure { min-width: 0; margin: 0; }
+    .gallery a {
+      display: block;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #0c1219;
+    }
+    .gallery img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: contain;
+      transition: transform .2s ease;
+    }
+    .gallery a:hover img { transform: scale(1.025); }
+    .gallery figcaption { padding: .35rem .15rem 0; color: var(--muted); font-size: .78rem; }
+    .project-index {
+      color: var(--mint);
+      font-size: .85rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+    }
+    .project h3 { margin: 0 0 .35rem; font-size: 1.15rem; }
+    .project p { margin: 0; color: var(--muted); }
+    .cv-grid, .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+    .cv-card h3, .contact-card h3 { margin: 0 0 .6rem; color: var(--accent-soft); }
+    .cv-card p { margin: 0; color: var(--muted); }
+    .cv-card ul { margin: 0; padding-left: 1.2rem; color: var(--muted); }
+    .qualities { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .9rem; }
+    .qualities span {
+      padding: .3rem .7rem;
+      border-radius: 999px;
+      background: rgba(168, 215, 195, .1);
+      color: var(--mint);
+      font-size: .86rem;
+    }
+    .internship {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1.5rem;
+      align-items: center;
+      padding: 2rem;
+      border: 1px solid rgba(230, 168, 120, .4);
+      border-radius: 8px;
+      background: linear-gradient(120deg, rgba(230, 168, 120, .12), rgba(25, 37, 50, .6));
+    }
+    .internship h3 { margin: 0 0 .5rem; font-size: 1.4rem; }
+    .internship p { margin: 0; color: var(--muted); }
+    .contact-card p { margin: 0; color: var(--muted); overflow-wrap: anywhere; }
+    .contact-card a { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: .25em; }
+    footer { padding: 2rem 0 3rem; border-top: 1px solid var(--line); color: var(--muted); }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .8rem; }
+    .back-top { color: var(--accent-soft); text-decoration: none; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 2rem, var(--max)); }
+      .nav { align-items: flex-start; flex-direction: column; justify-content: center; padding-block: .9rem; gap: .5rem; }
+      .nav-links { gap: .25rem 1rem; }
+      .hero { min-height: 590px; padding-block: 5rem; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .formation, .internship { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .skills-grid, .cv-grid, .contact-grid { grid-template-columns: 1fr; }
+      .project { grid-template-columns: 1fr; gap: .25rem; }
+      .gallery { grid-template-columns: 1fr; }
+      .evidence { padding: 1rem; }
+      .section-heading { gap: .65rem; }
+      section { padding-block: 3.5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+    @media print {
+      :root { color-scheme: light; --ink: #17212b; --muted: #43515d; --night: #fff; --panel: #fff; --line: #d5dce1; --accent: #985b35; --accent-soft: #75472c; --mint: #34745d; }
+      body { background: #fff; color: var(--ink); print-color-adjust: exact; }
+      .topbar, .hero-actions, .back-top { display: none; }
+      .hero { min-height: 0; padding-block: 3rem; }
+      .hero::after { display: none; }
+      section { break-inside: avoid; padding-block: 2rem; }
+      .card, .project, .formation, .internship { background: #fff; }
+      a { text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Navigation principale">
+      <a class="brand" href="#accueil">ROKHAYA <span aria-hidden="true">/</span> PORTFOLIO</a>
+      <div class="nav-links">
+        <a href="#apropos">À propos</a>
+        <a href="#formation">Formation</a>
+        <a href="#competences">Compétences</a>
+        <a href="#projets">Projets</a>
+        <a href="#parcours">Projet professionnel</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="accueil" aria-labelledby="titre">
+      <div class="hero-content">
+        <p class="eyebrow">Portfolio professionnel · BTS SIO</p>
+        <h1 id="titre">Rokhaya</h1>
+        <h2>Étudiante en BTS Services Informatiques aux Organisations<br><span>Option SISR — Solutions d’infrastructure, systèmes et réseaux</span></h2>
+        <p class="hero-copy">Découvrir, pratiquer et progresser dans les systèmes et réseaux, avec un objectif à long terme : évoluer vers la gestion de projets informatiques.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#stage">Ma recherche de stage</a>
+          <a class="button" href="#projets">Découvrir mes projets</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section id="apropos" aria-labelledby="apropos-title">
+        <h2 class="section-heading" id="apropos-title"><span class="number">01</span> À propos de moi</h2>
+        <p class="lead">Je suis étudiante en première année de BTS Services Informatiques aux Organisations, option SISR. Je m’intéresse aux infrastructures numériques, à l’administration des systèmes et aux réseaux informatiques.</p>
+        <p>Ma formation me permet de développer des bases techniques grâce aux cours et aux travaux pratiques. Je souhaite également progresser en organisation, communication, coordination et suivi de projets. À terme, mon objectif professionnel est d’évoluer vers le métier d’IT Project Manager.</p>
+      </section>
+
+      <section id="formation" aria-labelledby="formation-title">
+        <h2 class="section-heading" id="formation-title"><span class="number">02</span> Ma formation</h2>
+        <div class="formation">
+          <div>
+            <h3>BTS Services Informatiques aux Organisations (BTS SIO)</h3>
+            <p>Première année — Option SISR<br>Solutions d’infrastructure, systèmes et réseaux.</p>
+            <p style="margin-top: .8rem">Installation et configuration des équipements, administration des systèmes, gestion des réseaux et découverte des services informatiques.</p>
+          </div>
+          <span class="tag">En cours</span>
+        </div>
+      </section>
+
+      <section id="competences" aria-labelledby="competences-title">
+        <h2 class="section-heading" id="competences-title"><span class="number">03</span> Mes compétences</h2>
+        <div class="skills-grid">
+          <article class="card"><h3>Systèmes</h3><p>Windows 11, Windows Server 2025, premières manipulations sous Linux (Ubuntu et Debian).</p></article>
+          <article class="card"><h3>Réseaux</h3><p>Adressage IP, Ethernet, TCP/IP, switchs, routeurs, VLAN et tests de connectivité.</p></article>
+          <article class="card"><h3>Virtualisation</h3><p>Utilisation de VMware et manipulation de machines virtuelles.</p></article>
+          <article class="card"><h3>Bases de données</h3><p>SQL et MySQL : création, modification et interrogation de tables.</p></article>
+          <article class="card"><h3>Sécurité</h3><p>Notions de chiffrement des fichiers avec EFS et gestion des accès.</p></article>
+          <article class="card"><h3>Outils</h3><p>Découverte d’outils de configuration, de supervision et de diagnostic réseau.</p></article>
+        </div>
+        <p class="note">Ces compétences sont en cours d’acquisition et de consolidation dans le cadre de ma formation.</p>
+      </section>
+
+      <section id="projets" aria-labelledby="projets-title">
+        <h2 class="section-heading" id="projets-title"><span class="number">04</span> Mes projets et travaux pratiques</h2>
+        <div class="projects">
+          <a class="project project-link" href="#preuves-disques">
+            <span class="project-index">TP 01</span>
+            <div><h3>Gestion des disques — Windows Server 2025</h3><p>Création et organisation de volumes virtuels, comparaison NTFS/FAT32, compression et points de montage.</p><span class="project-cta">Voir le travail et les captures ↓</span></div>
+          </a>
+          <a class="project project-link" href="#preuves-reseaux">
+            <span class="project-index">TP 02</span>
+            <div><h3>Réseaux informatiques — bases et configuration</h3><p>Travail sur les rôles du switch et du routeur, les commandes d’administration et les notions de connexion sécurisée.</p><span class="project-cta">Voir le travail et les captures ↓</span></div>
+          </a>
+          <a class="project project-link" href="#preuves-switch">
+            <span class="project-index">TP 03</span>
+            <div><h3>Configuration de switch et routeur</h3><p>Topologie réseau, VLAN, ports Access et Trunk, passerelles et communication entre réseaux.</p><span class="project-cta">Voir le travail et les captures ↓</span></div>
+          </a>
+          <a class="project project-link" href="#preuves-efs">
+            <span class="project-index">TP 04</span>
+            <div><h3>Atelier EFS — chiffrement des fichiers</h3><p>Protection des fichiers, tests d’accès entre utilisateurs, certificats EFS et limites du format FAT32.</p><span class="project-cta">Voir le travail et les captures ↓</span></div>
+          </a>
+          <article class="project">
+            <span class="project-index">PROJET</span>
+            <div><h3>Robot mobile autonome et cartographie SLAM</h3><p>Projet associant robotique, cartographie et architecture réseau : découverte de l’environnement Ubuntu, préparation de machines virtuelles, plan d’adressage IP, tests de connectivité et découverte de ROS Noetic et de la cartographie SLAM avec RViz.</p></div>
+          </article>
+        </div>
+        <p class="note">Sélectionnez un travail pratique pour accéder à sa description, à ses captures d’écran et au document Word d’origine.</p>
+
+        <article class="evidence" id="preuves-disques" aria-labelledby="titre-preuves-disques">
+          <h3 id="titre-preuves-disques">TP 01 — Gestion des disques</h3>
+          <p>Atelier réalisé sous Windows Server 2025 en environnement virtualisé : création d’une machine virtuelle avec un disque de 50 Go et cinq disques de 2 Go, puis manipulation de volumes et de dossiers.</p>
+          <ul>
+            <li>Création, extension, réduction et organisation de volumes, dont un volume agrégé par bandes.</li>
+            <li>Comparaison de la compression et du chiffrement NTFS avec les limites de FAT32.</li>
+            <li>Utilisation d’un point de montage pour accéder à un autre disque sans lettre de lecteur.</li>
+            <li>Observation de la compression de fichiers BMP et JPG.</li>
+          </ul>
+          <div class="evidence-actions"><a class="button" href="documents/Atelier_Gestion_des_disques.docx" download>Télécharger le document Word</a></div>
+          <div class="gallery" id="galerie-disques" aria-label="Captures de l’atelier de gestion des disques"></div>
+        </article>
+
+        <article class="evidence" id="preuves-reseaux" aria-labelledby="titre-preuves-reseaux">
+          <h3 id="titre-preuves-reseaux">TP 02 — Réseaux informatiques</h3>
+          <p>Travail pratique et questions de compréhension sur la configuration et l’administration des équipements réseau.</p>
+          <ul>
+            <li>Rôle du câble console, du switch, des ports Console et FastEthernet.</li>
+            <li>Commandes d’administration : <code>enable</code>, <code>hostname</code>, <code>no shutdown</code> et <code>ping</code>.</li>
+            <li>Configuration de l’interface VLAN 1, accès VTY et connexion avec un compte local.</li>
+            <li>Différences entre Telnet et SSH, et sauvegarde de la configuration.</li>
+          </ul>
+          <div class="evidence-actions"><a class="button" href="documents/Travaux_pratiques_reseaux.docx" download>Télécharger le document Word</a></div>
+          <div class="gallery" id="galerie-reseaux" aria-label="Captures du travail pratique sur les réseaux"></div>
+        </article>
+
+        <article class="evidence" id="preuves-switch" aria-labelledby="titre-preuves-switch">
+          <h3 id="titre-preuves-switch">TP 03 — Switch, routeur et VLAN</h3>
+          <p>Travail pratique sur une topologie comprenant plusieurs équipements, avec configuration et vérification de la communication entre réseaux.</p>
+          <ul>
+            <li>Rôle du switch et du routeur dans un réseau local et entre plusieurs réseaux.</li>
+            <li>Création de VLAN pour séparer les réseaux et organisation des ports Access et Trunk.</li>
+            <li>Configuration des passerelles et explication de la communication entre PC de VLAN différents.</li>
+            <li>Commandes de configuration et vérification des équipements.</li>
+          </ul>
+          <div class="evidence-actions"><a class="button" href="documents/Travaux_switch_routeur.docx" download>Télécharger le document Word</a></div>
+          <div class="gallery" id="galerie-switch" aria-label="Captures du travail pratique switch et routeur"></div>
+        </article>
+
+        <article class="evidence" id="preuves-efs" aria-labelledby="titre-preuves-efs">
+          <h3 id="titre-preuves-efs">TP 04 — Atelier EFS</h3>
+          <p>Manipulation du chiffrement EFS sous Windows NTFS avec les comptes Jean, Victor et Henri, puis analyse des accès et de la récupération des fichiers.</p>
+          <ul>
+            <li>Création de comptes et chiffrement de dossiers et fichiers avec EFS.</li>
+            <li>Tests d’accès entre utilisateurs et partage ciblé au moyen des certificats EFS.</li>
+            <li>Exportation et importation d’un certificat avec clé privée au format PFX.</li>
+            <li>Comparaison NTFS/FAT32 et analyse des risques liés à la perte d’une clé privée.</li>
+          </ul>
+          <div class="evidence-actions"><a class="button" href="documents/Atelier_EFS.docx" download>Télécharger le document Word</a></div>
+          <div class="gallery" id="galerie-efs" aria-label="Captures de l’atelier EFS"></div>
+        </article>
+      </section>
+
+      <section id="cv" aria-labelledby="cv-title">
+        <h2 class="section-heading" id="cv-title"><span class="number">05</span> Curriculum vitæ</h2>
+        <p class="lead">Étudiante en BTS SIO — option SISR</p>
+        <p>Étudiante motivée, sérieuse et curieuse, je développe mes compétences dans les systèmes, les réseaux et les services informatiques. J’apprécie les travaux pratiques, la résolution de problèmes et le travail en équipe.</p>
+        <div class="cv-grid" style="margin-top: 1.5rem">
+          <article class="card cv-card"><h3>Formation</h3><p><strong>BTS Services Informatiques aux Organisations</strong><br>Première année — Option SISR.</p></article>
+          <article class="card cv-card"><h3>Compétences techniques</h3><ul><li>Systèmes : Windows 11, Windows Server 2025, Linux (Ubuntu et Debian).</li><li>Réseaux : adressage IP, Ethernet, TCP/IP, switchs, routeurs et VLAN.</li><li>Virtualisation : VMware et machines virtuelles.</li><li>Bases de données : SQL et MySQL.</li><li>Sécurité : notions de chiffrement EFS et protection des données.</li></ul></article>
+          <article class="card cv-card"><h3>Projets réalisés en formation</h3><ul><li>Gestion des disques et des volumes sous Windows Server.</li><li>Configuration de switchs, routeurs et VLAN.</li><li>Atelier EFS : chiffrement et gestion des accès aux fichiers.</li><li>Découverte d’un projet de robot mobile et de cartographie SLAM.</li></ul></article>
+          <article class="card cv-card"><h3>Qualités professionnelles</h3><div class="qualities"><span>Sérieuse</span><span>Motivée</span><span>Organisée</span><span>Curieuse</span><span>Esprit d’équipe</span><span>Envie d’apprendre</span></div></article>
+        </div>
+      </section>
+
+      <section id="parcours" aria-labelledby="parcours-title">
+        <h2 class="section-heading" id="parcours-title"><span class="number">06</span> Mon projet professionnel</h2>
+        <p class="lead">Je souhaite construire un parcours qui associe connaissances techniques et compétences en gestion.</p>
+        <p>La formation BTS SIO SISR constitue une première étape pour comprendre les infrastructures informatiques, les besoins des utilisateurs et le fonctionnement d’un service informatique. Mon objectif à long terme est de devenir IT Project Manager. Je souhaite apprendre à organiser le travail, communiquer avec les équipes, suivre les étapes d’un projet et contribuer à la mise en place de solutions informatiques adaptées.</p>
+      </section>
+
+      <section id="stage" aria-labelledby="stage-title">
+        <h2 class="section-heading" id="stage-title"><span class="number">07</span> Recherche de stage</h2>
+        <div class="internship">
+          <div><h3>À la recherche d’un stage en informatique</h3><p>Je souhaite mettre en pratique mes connaissances, découvrir le quotidien d’une équipe informatique et progresser dans l’administration des systèmes et des réseaux. Sérieuse, motivée et désireuse d’apprendre, je suis prête à m’investir dans les missions qui me seront confiées et à développer de nouvelles compétences professionnelles.</p></div>
+          <a class="button primary" href="mailto:thiamr598@gmail.com?subject=Proposition%20de%20stage">Me contacter</a>
+        </div>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-title">
+        <h2 class="section-heading" id="contact-title"><span class="number">08</span> Me contacter</h2>
+        <p class="lead">Merci pour votre attention.</p>
+        <div class="contact-grid">
+          <article class="card contact-card"><h3>E-mail</h3><p><a href="mailto:thiamr598@gmail.com">thiamr598@gmail.com</a></p></article>
+          <article class="card contact-card"><h3>Téléphone</h3><p><a href="tel:+33749034592">07 49 03 45 92</a></p></article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>Rokhaya · BTS SIO — Option SISR</span>
+      <a class="back-top" href="#accueil">Retour en haut ↑</a>
+    </div>
+  </footer>
+  <script>
+    const galleries = [
+      { id: "galerie-disques", folder: "disks", count: 18, topic: "gestion des disques", extensions: { 12: "jpeg", 13: "jpeg", 14: "jpeg", 15: "jpeg", 16: "jpeg" } },
+      { id: "galerie-reseaux", folder: "reseaux-bases", count: 6, topic: "réseaux informatiques" },
+      { id: "galerie-switch", folder: "switch-routeur", count: 5, topic: "configuration switch et routeur" },
+      { id: "galerie-efs", folder: "efs", count: 18, topic: "atelier EFS" }
+    ];
+
+    galleries.forEach(({ id, folder, count, topic, extensions = {} }) => {
+      const gallery = document.getElementById(id);
+      for (let number = 1; number <= count; number += 1) {
+        const filename = `capture-${String(number).padStart(2, "0")}.${extensions[number] || "png"}`;
+        const source = `portfolio-media/${folder}/${filename}`;
+        const figure = document.createElement("figure");
+        const link = document.createElement("a");
+        const image = document.createElement("img");
+        const caption = document.createElement("figcaption");
+
+        link.href = source;
+        link.target = "_blank";
+        link.rel = "noopener";
+        image.src = source;
+        image.alt = `Capture d’écran ${number} — ${topic}`;
+        image.loading = "lazy";
+        caption.textContent = `Capture ${number}`;
+        link.append(image);
+        figure.append(link, caption);
+        gallery.append(figure);
+      }
+    });
+  </script>
+</body>
+</html>
